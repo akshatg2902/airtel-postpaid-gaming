@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tap‑to‑Go Subscription</title>
+  <style>
+    :root{
+      --bg:#f6f7f9; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e5e7eb;
+      --brand:#dc2626; --brand-700:#b91c1c; --mint:#8be0d1; --peach:#ffe8dd; --peach-pill:#ff8c7a;
+      --aqua:#6ad9d6; --lav:#e7e7ff; --shadow:0 10px 20px rgba(2,6,23,.06); --radius:18px; --green:#16a34a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--text)}
+    .container{max-width:760px;margin:0 auto;padding:24px}
+    .phone{max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+    h1{margin:0 0 6px;font-size:28px;line-height:1.15;font-weight:800}
+    .subtitle{color:#6b7280;text-align:center;letter-spacing:.08em;font-weight:800}
+    .sp{height:10px}
+
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .col{display:flex;flex-direction:column;gap:8px}
+    .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;color:#fff;font-weight:800;border:none;box-shadow:var(--shadow);cursor:pointer}
+    .pill.red{background:var(--peach-pill)} .pill.teal{background:var(--aqua)} .muted{color:var(--muted)}
+
+    .switch{position:relative;display:inline-block;width:50px;height:28px}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;inset:0;border-radius:999px;background:#d1d5db;cursor:pointer;transition:background .2s}
+    .slider:before{content:"";position:absolute;left:3px;top:3px;height:22px;width:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:transform .2s}
+    .switch input:checked + .slider{background:#2dd4bf}
+    .switch input:checked + .slider:before{transform:translateX(22px)}
+
+    select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:140px;color:var(--text)}
+    .select-wrap{position:relative;display:inline-flex;align-items:center}
+    .select-wrap:after{content:"";position:absolute;right:10px;width:8px;height:8px;border:solid #6b7280;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+    .icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:#fff;box-shadow:var(--shadow)}
+    .wallet{background:#e7faf5;border-color:#d1fae5} .wallet .balance{font-weight:900;color:#6d4df0}
+    .peer{background:#eef2ff}
+    .names{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--border);padding:8px 12px;border-radius:12px;min-width:150px}
+    .btn-primary{background:#e0e7ff;border:0;color:#111827;font-weight:700;padding:10px 14px;border-radius:12px;box-shadow:var(--shadow);cursor:pointer}
+
+    .sand{background:#fff7ed} .mint{background:#dff6f2} .peach{background:var(--peach)}
+
+    .total{position:sticky;bottom:0;margin-top:14px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+    .total .line{display:flex;justify-content:space-between;margin:4px 0;font-size:14px}
+    .total .grand{font-weight:900;font-size:18px}
+
+    .btn{border:0;background:var(--brand);color:#fff;font-weight:800;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);cursor:pointer}
+    .btn:hover{background:var(--brand-700)}
+
+    .progress{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden}
+    .fill{height:100%;background:var(--brand);width:0;transition:width .3s ease}
+
+    .del{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;padding:4px 8px;cursor:pointer}
+    .add{border:0;background:#dcfce7;color:#065f46;border-radius:10px;padding:6px 10px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="phone">
+      <h1 style="text-align:center">Tap‑to‑Go Subscription</h1>
+      <div class="subtitle">HOW IT WORKS</div>
+
+      <div class="card peach">
+        <div class="row">
+          <div class="col">
+            <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+              <span class="icon" aria-hidden>↻</span>
+              <span>Daily/Weekly<br/>Auto‑Renewal</span>
+            </div>
+            <div class="tiny muted">Adds to monthly estimate when enabled</div>
+          </div>
+          <label class="switch" aria-label="Toggle auto-renewal">
+            <input id="tgl-auto" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="sp"></div>
+        <div class="row">
+          <button class="pill red" id="btn-day">₹ 49/day</button>
+          <button class="pill teal" id="btn-week">₹ 199/week</button>
+        </div>
+        <div class="tiny" id="auto-note" style="margin-top:6px">Est. ₹1,470/mo (30-day month)</div>
+      </div>
+
+      <div class="card wallet" style="margin-top:12px;">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+            <span class="icon">💼</span>
+            <span>Data Freedom<br/>Wallet</span>
+          </div>
+          <div class="col" style="align-items:flex-end;">
+            <div class="muted">Auto Top‑Up</div>
+            <label class="switch" aria-label="Auto top-up">
+              <input id="tgl-top" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="gap:12px">
+          <div class="muted">Balance : <span class="balance" id="bal">₹230</span></div>
+          <div class="row" style="gap:8px">
+            <input id="topup" type="number" class="input" placeholder="Top‑up amount (₹)" style="width:160px" />
+            <button class="add" id="btn-topup">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card peer" style="margin-top:12px;">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+            <span class="icon">👥</span>
+            <span>Peer Savings</span>
+          </div>
+          <div class="tiny">Friends reduce your bill</div>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="align-items:flex-start">
+          <div class="col" style="gap:6px;max-width:55%">
+            <input id="friend-name" class="input" placeholder="Friend name" />
+            <input id="friend-amt" class="input" type="number" placeholder="Contribution (₹)" />
+            <button class="btn-primary" id="add-friend">Add friend</button>
+          </div>
+          <div id="friends" class="names" style="flex:1"></div>
+        </div>
+      </div>
+
+      <div class="card sand" style="margin-top:12px;">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+            <span class="icon">👜</span>
+            <span>Bundle Shop</span>
+          </div>
+          <label class="switch">
+            <input id="bundle1-on" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <div class="select-wrap"><select id="bundle1-cat"></select></div>
+          <div class="select-wrap"><select id="bundle1-opt"></select></div>
+          <div class="muted">Price: <b id="bundle1-price">₹0</b></div>
+        </div>
+      </div>
+
+      <div class="card mint" style="margin-top:12px;">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+            <span class="icon">🧳</span>
+            <span>Zero Lock‑In</span>
+          </div>
+          <label class="switch">
+            <input id="bundle2-on" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="gap:8px;flex-wrap:wrap">
+          <div class="select-wrap"><select id="bundle2-cat"></select></div>
+          <div class="select-wrap"><select id="bundle2-opt"></select></div>
+          <div class="muted">Price: <b id="bundle2-price">₹0</b></div>
+        </div>
+      </div>
+
+      <!-- Rewards / Gamification -->
+      <div class="card" style="margin-top:12px;">
+        <div class="row">
+          <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;">
+            <span class="icon">🏆</span>
+            <span>Loyalty & Streaks</span>
+          </div>
+          <button id="checkin" class="btn-primary">Daily check‑in +10</button>
+        </div>
+        <div class="sp"></div>
+        <div class="row" style="align-items:center">
+          <div class="col" style="flex:1">
+            <div class="muted">Points</div>
+            <div style="font-weight:900;font-size:20px" id="pts">0</div>
+            <div class="tiny" id="lvltext">Level 1 · Next reward in 500 pts</div>
+          </div>
+          <div style="flex:2">
+            <div class="progress"><div id="prog" class="fill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total + Pay Now -->
+      <div class="total">
+        <div class="row" style="gap:10px;align-items:center">
+          <button id="pay-now" class="btn" style="flex:1">Pay Now</button>
+          <div style="text-align:right;min-width:180px">
+            <div class="line"><span>Auto‑renew (est./mo)</span><span id="cost-auto">₹0</span></div>
+            <div class="line"><span>Bundles</span><span id="cost-bundles">₹0</span></div>
+            <div class="line"><span>Peer savings</span><span id="cost-peers" style="color:var(--green)">−₹0</span></div>
+            <div class="line grand"><span>Total</span><span id="cost-total">₹0</span></div>
+          </div>
+        </div>
+        <div class="tiny" id="earn-msg" style="margin-top:6px;color:#065f46"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // ---------- price tables (from previous UI) ------------------------------
+    const priceTables = {
+      ott:[{id:'netflix',label:'Netflix',price:199},{id:'prime',label:'Amazon Prime',price:149},{id:'hotstar',label:'Disney+ Hotstar',price:199},{id:'sonyliv',label:'Sony LIV',price:129}],
+      gaming:[{id:'xbox',label:'Xbox Live (Core)',price:99},{id:'psplus_ess',label:'PlayStation Plus Essential',price:149},{id:'psplus_extra',label:'PlayStation Plus Extra',price:199}],
+      travel:[{id:'domestic5',label:'Domestic 5GB',price:199},{id:'intl1',label:'International 1GB',price:399},{id:'intl3',label:'International 3GB',price:699}],
+      ai:[{id:'chatgpt_go',label:'ChatGPT Go',price:99},{id:'perplexity_pro',label:'Perplexity Pro',price:299},{id:'chatgpt_plus',label:'ChatGPT Plus',price:499}],
+      linkedin:[{id:'career',label:'LinkedIn Premium Career',price:199},{id:'business',label:'LinkedIn Premium Business',price:349}],
+      cloud:[{id:'100',label:'Cloud Storage 100 GB',price:99},{id:'1tb',label:'Cloud Storage 1 TB',price:149},{id:'2tb',label:'Cloud Storage 2 TB',price:249}],
+      fitness:[{id:'basic',label:'Fitness & Health Basic',price:99},{id:'plus',label:'Fitness & Health Plus',price:149}],
+      edu:[{id:'k12',label:'Education Pack K-12',price:149},{id:'college',label:'Education Pack College',price:249},{id:'pro',label:'Education Pack Pro',price:299}],
+    };
+    const CATS=[{id:'ott',label:'OTT'},{id:'gaming',label:'gaming'},{id:'ai',label:'AI tools'},{id:'travel',label:'travel data'},{id:'linkedin',label:'LinkedIn'},{id:'cloud',label:'cloud'},{id:'fitness',label:'fitness'},{id:'edu',label:'education'}];
+
+    // ---------- state --------------------------------------------------------
+    const state={
+      autoOn:true, autoPlan:'day', topupAuto:true, wallet:230,
+      friends:[{name:'Amiit',amt:160},{name:'Priys',amt:180}],
+      bundle1:{on:true,cat:'ott',opt:'netflix'}, bundle2:{on:true,cat:'gaming',opt:'xbox'},
+      points:120, // starting points
+    };
+
+    // ---------- helpers ------------------------------------------------------
+    const rs=(n)=>`₹${new Intl.NumberFormat('en-IN').format(Math.max(0,Math.round(n)))}`;
+    const byId=(id)=>document.getElementById(id);
+
+    function autoMonthly(){ if(!state.autoOn) return 0; return state.autoPlan==='day'?49*30:199*4; }
+    function bundlePrice({cat,opt,on}){ if(!on) return 0; const row=priceTables[cat].find(x=>x.id===opt); return row?row.price:0; }
+    function peerSavings(){ return state.friends.reduce((s,f)=> s+(Number(f.amt)||0),0); }
+    function total(){ const bundles=bundlePrice(state.bundle1)+bundlePrice(state.bundle2); return autoMonthly()+bundles - peerSavings(); }
+
+    // points: 1 pt per ₹50 spent
+    function awardPoints(amount){ const pts=Math.floor(amount/50); if(pts<=0) return 0; state.points+=pts; return pts; }
+    function level(){ return Math.floor(state.points/500)+1; }
+    function toNext(){ return 500-(state.points%500); }
+
+    // ---------- renderers ----------------------------------------------------
+    function renderAuto(){ byId('tgl-auto').checked=state.autoOn; byId('auto-note').textContent=state.autoPlan==='day'? 'Est. ₹1,470/mo (30-day month)' : 'Est. ₹796/mo (4 weeks)'; byId('btn-day').style.filter=state.autoPlan==='day'?'brightness(.95)':''; byId('btn-week').style.filter=state.autoPlan==='week'?'brightness(.95)':''; }
+    function renderWallet(){ byId('bal').textContent=rs(state.wallet); byId('tgl-top').checked=state.topupAuto; }
+    function renderFriends(){ const root=byId('friends'); root.innerHTML=''; state.friends.forEach((f,idx)=>{ const row=document.createElement('div'); row.className='row'; row.style.justifyContent='space-between'; row.style.gap='12px'; row.innerHTML=`<div>${f.name}</div><div>${f.amt}</div>`; const del=document.createElement('button'); del.className='del'; del.textContent='remove'; del.addEventListener('click',()=>{state.friends.splice(idx,1); update();}); const wrap=document.createElement('div'); wrap.style.display='flex'; wrap.style.gap='8px'; wrap.appendChild(row); wrap.appendChild(del); root.appendChild(wrap); }); }
+    function fillSelect(sel,items,value){ sel.innerHTML=items.map(x=>`<option value="${x.id}">${x.label}</option>`).join(''); sel.value=value; }
+    function renderBundleControls(prefix,data){ const catSel=byId(prefix+'-cat'); const optSel=byId(prefix+'-opt'); const priceEl=byId(prefix+'-price'); byId(prefix+'-on').checked=data.on; fillSelect(catSel,CATS,data.cat); fillSelect(optSel,priceTables[data.cat],data.opt); priceEl.textContent=rs(bundlePrice(data)); }
+    function renderTotals(){ byId('cost-auto').textContent=rs(autoMonthly()); const bundles=bundlePrice(state.bundle1)+bundlePrice(state.bundle2); byId('cost-bundles').textContent=rs(bundles); byId('cost-peers').textContent='−'+rs(peerSavings()).slice(1); byId('cost-total').textContent=rs(total()); byId('pay-now').textContent=`Pay Now • ${rs(total())}`; }
+    function renderRewards(){ byId('pts').textContent=state.points; byId('lvltext').textContent=`Level ${level()} · Next reward in ${toNext()} pts`; const pct=((state.points%500)/500)*100; byId('prog').style.width=pct+'%'; }
+
+    function update(){ renderAuto(); renderWallet(); renderFriends(); renderBundleControls('bundle1',state.bundle1); renderBundleControls('bundle2',state.bundle2); renderTotals(); renderRewards(); }
+
+    // ---------- events -------------------------------------------------------
+    byId('tgl-auto').addEventListener('change',e=>{state.autoOn=e.target.checked; renderTotals();});
+    byId('btn-day').addEventListener('click',()=>{state.autoPlan='day'; renderAuto(); renderTotals();});
+    byId('btn-week').addEventListener('click',()=>{state.autoPlan='week'; renderAuto(); renderTotals();});
+
+    byId('tgl-top').addEventListener('change',e=>{state.topupAuto=e.target.checked;});
+    byId('btn-topup').addEventListener('click',()=>{const amt=Number(byId('topup').value||0); if(amt>0){state.wallet+=amt; byId('topup').value=''; renderWallet();}});
+
+    byId('add-friend').addEventListener('click',()=>{const name=(byId('friend-name').value||'').trim(); const amt=Number(byId('friend-amt').value||0); if(!name||amt<=0) return; state.friends.push({name,amt}); byId('friend-name').value=''; byId('friend-amt').value=''; update();});
+
+    function wireBundle(prefix,data){ byId(prefix+'-on').addEventListener('change',e=>{data.on=e.target.checked; renderTotals();}); byId(prefix+'-cat').addEventListener('change',e=>{data.cat=e.target.value; data.opt=priceTables[data.cat][0].id; renderBundleControls(prefix,data); renderTotals();}); byId(prefix+'-opt').addEventListener('change',e=>{data.opt=e.target.value; renderBundleControls(prefix,data); renderTotals();}); }
+    wireBundle('bundle1',state.bundle1); wireBundle('bundle2',state.bundle2);
+
+    byId('checkin').addEventListener('click',()=>{state.points+=10; renderRewards();});
+    byId('pay-now').addEventListener('click',()=>{const amount=total(); const earned=awardPoints(amount); renderRewards(); const msg=earned>0?`Payment success. Earned ${earned} pts!`:`Payment success.`; byId('earn-msg').textContent=msg; setTimeout(()=>byId('earn-msg').textContent='',3000);});
+
+    // ---------- init ---------------------------------------------------------
+    update();
+  </script>
+</body>
+</html>
